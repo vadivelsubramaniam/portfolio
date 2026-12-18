@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. S. Vadivel · Assistant Professor, Computing Technologies</title>
+<meta name="description" content="Portfolio of Dr. S. Vadivel: machine learning, bio-inspired computing, software-defined networking, and AI for agriculture.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5F7; --ink:#172033; --slate:#566074; --rule:#CBD3DC;
+  --trail:#0E7C86; --trail-soft:#D5E9EB; --white:#FFFFFF;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#12192A; --ink:#E7ECF3; --slate:#9AA6BA; --rule:#2B3750; --trail:#4FC3CE; --trail-soft:#1B2E3F; --white:#18213A;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--trail);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--trail);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav strong{font:600 1rem var(--serif)}
+.nav nav{display:flex;gap:22px;font-size:.92rem}
+.nav nav a{color:var(--slate);text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+#colony{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:clamp(72px,14vw,150px);padding-bottom:clamp(72px,12vw,130px);pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.hero h1{font:600 clamp(2.8rem,8vw,5.6rem)/1 var(--serif);letter-spacing:-.025em;margin:0 0 22px;max-width:11ch}
+.hero p.role{font:400 italic clamp(1.2rem,2.6vw,1.6rem)/1.4 var(--serif);color:var(--slate);margin:0 0 30px;max-width:30ch}
+.hero .links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;border-radius:3px;background:var(--paper)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--trail);color:var(--trail)}
+.btn.primary:hover{background:var(--trail);color:var(--paper)}
+.hint{position:absolute;right:28px;bottom:14px;font-size:.8rem;color:var(--slate);pointer-events:none}
+
+/* sections: label rail + content */
+section{padding:72px 0;border-bottom:1px solid var(--rule)}
+section .wrap{display:grid;grid-template-columns:200px 1fr;gap:40px}
+section h2{font:600 1.5rem/1.2 var(--serif);margin:0;position:sticky;top:84px;align-self:start}
+@media (max-width:760px){
+  section .wrap{grid-template-columns:1fr;gap:24px}
+  section h2{position:static}
+  .nav nav{gap:14px;font-size:.85rem}
+  .hint{display:none}
+}
+.lede{font:400 clamp(1.3rem,2.4vw,1.6rem)/1.45 var(--serif);margin:0 0 20px;max-width:34em}
+.about p{max-width:62ch;margin:0 0 16px;color:var(--slate)}
+
+/* teaching */
+.courses{list-style:none;margin:0;padding:0}
+.courses li{padding:22px 0;border-top:1px solid var(--rule)}
+.courses li:first-child{border-top:0;padding-top:0}
+.courses h3{font:600 1.25rem/1.3 var(--serif);margin:0 0 4px}
+.courses .code{font-size:.85rem;color:var(--trail);font-weight:600;margin-bottom:6px}
+.courses p{margin:0;color:var(--slate);max-width:60ch}
+
+/* research */
+.work{list-style:none;margin:0;padding:0}
+.work li{padding:24px 0;border-top:1px solid var(--rule)}
+.work li:first-child{border-top:0;padding-top:0}
+.work h3{font:600 1.25rem/1.3 var(--serif);margin:0 0 6px}
+.work p{margin:0 0 10px;color:var(--slate);max-width:64ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{padding:2px 10px!important;border:1px solid var(--rule)!important;border-radius:99px;font-size:.82rem;background:var(--white);color:var(--ink)}
+.work .front h3::after{content:"Active";margin-left:10px;font:600 .72rem var(--sans);color:var(--trail);background:var(--trail-soft);padding:3px 9px;border-radius:99px;vertical-align:middle}
+
+/* service */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.facts h3{font:600 1.1rem var(--serif);margin:0 0 6px}
+.facts p{margin:0;color:var(--slate);font-size:.98rem}
+
+/* contact */
+.contact a.mail{font:600 clamp(1.4rem,3.4vw,2.2rem) var(--serif);word-break:break-all}
+.contact p{margin:0 0 14px;color:var(--slate);max-width:52ch}
+.contact ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:22px}
+footer{padding:28px 0 48px;color:var(--slate);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>S. Vadivel</strong>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#teaching">Teaching</a><a href="#research">Research</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <canvas id="colony" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Dr. S. Vadivel</h1>
+    <p class="role">Assistant Professor, Department of Computing Technologies, School of Computing</p>
+    <div class="links">
+      <a class="btn primary" href="#research">See research</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <span class="hint">Move your cursor to leave pheromone on the colony's graph</span>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <p class="lede">I teach machine learning and bio-inspired computing, and I build AI systems that solve practical problems in agriculture, healthcare, and civic services.</p>
+      <p>My long-standing interests are ant colony optimization, pheromone-based routing, software-defined networking, IoT hardware prototyping, and natural language processing. I prefer novel contributions to surveys, and results that are real or clearly labeled as simulated.</p>
+      <p>In the department I also work on curriculum design for undergraduate engineering and on accreditation: CO-PO attainment analysis for NBA and NAAC, in programs aligned with AICTE.</p>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <h2>Teaching</h2>
+    <ul class="courses">
+      <li>
+        <div class="code">21CSC305P</div>
+        <h3>Machine Learning</h3>
+        <p>Core theory with a practical lab component: models, evaluation, and building working pipelines on real datasets.</p>
+      </li>
+      <li>
+        <div class="code">21CSE254T</div>
+        <h3>Bio-Inspired Computing</h3>
+        <p>Optimization drawn from nature, including ant colony and swarm methods, taught with classroom activities and worked scheduling and routing examples.</p>
+      </li>
+      <li>
+        <h3>Software-Defined Networking</h3>
+        <p>Separating the control plane from the data plane, and programming networks as software.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <ul class="work">
+      <li class="front">
+        <h3>AgriAgent: multi-agent irrigation</h3>
+        <p>A multi-agent machine learning framework for autonomous precision irrigation, evaluated on two real datasets with statistical testing.</p>
+        <ul class="tags"><li>Multi-agent systems</li><li>Precision agriculture</li><li>Machine learning</li></ul>
+      </li>
+      <li class="front">
+        <h3>Satellite AI for crops</h3>
+        <p>A proposal that combines LISS-III, Sentinel-2, Sentinel-1, and NISAR imagery with AI for crop classification, moisture-stress detection, and irrigation advisory, aligned with PMKSY and the Digital Agriculture Mission.</p>
+        <ul class="tags"><li>Remote sensing</li><li>Crop classification</li><li>Irrigation advisory</li></ul>
+      </li>
+      <li>
+        <h3>ACO-DeepHF</h3>
+        <p>Ant colony feature selection feeding a CNN-BiLSTM-Attention model that predicts heart failure mortality. Benchmarked against seven baselines on the UCI Heart Failure Clinical Records dataset with 5-fold cross-validation and Wilcoxon testing.</p>
+        <ul class="tags"><li>Ant colony optimization</li><li>Deep learning</li><li>Healthcare</li></ul>
+      </li>
+      <li>
+        <h3>TanCivic-LLM</h3>
+        <p>A retrieval-augmented assistant that answers hyperlocal civic questions in Tamil and English, evaluated with Monte Carlo simulation.</p>
+        <ul class="tags"><li>RAG</li><li>Tamil-English NLP</li><li>Civic technology</li></ul>
+      </li>
+      <li>
+        <h3>Contextual Resonance Encoding</h3>
+        <p>An original psycholinguistic NLP technique, benchmarked against BERT and RoBERTa variants.</p>
+        <ul class="tags"><li>NLP</li><li>Text representation</li></ul>
+      </li>
+      <li>
+        <h3>Agentic AI in agriculture: a survey</h3>
+        <p>A 19-page review with 41 references on how autonomous AI agents are applied across farming.</p>
+        <ul class="tags"><li>Agentic AI</li><li>Survey</li></ul>
+      </li>
+      <li>
+        <h3>Ant colony scheduling</h3>
+        <p>ACO applied to single-machine job scheduling, with lateness metrics, pheromone update rules, and Gantt chart visualizations.</p>
+        <ul class="tags"><li>Scheduling</li><li>Bio-inspired optimization</li></ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <h2>Academic quality</h2>
+    <div class="facts">
+      <div><h3>Accreditation</h3><p>CO-PO attainment analysis for NBA and NAAC reviews.</p></div>
+      <div><h3>Curriculum</h3><p>Course design for undergraduate engineering, aligned with AICTE programs.</p></div>
+      <div><h3>Classroom</h3><p>Concept explanations and activities that turn algorithms into things students can try.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div>
+      <p>For research collaboration, student projects, or course material, write to me.</p>
+      <!-- EDIT: replace with your real email and profile links -->
+      <a class="mail" href="mailto:your.name@university.edu">your.name@university.edu</a>
+      <ul>
+        <li><a href="https://scholar.google.com/" rel="noopener">Google Scholar</a></li>
+        <li><a href="https://orcid.org/" rel="noopener">ORCID</a></li>
+        <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Dr. S. Vadivel</div></footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Ant colony hero: ants pick edges by pheromone, deposit on the way, trails evaporate. */
+(function(){
+  const cv = document.getElementById('colony'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,nodes,edges,ants,mouse=null,dpr=Math.min(devicePixelRatio||1,2);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  function build(){
+    const r = cv.getBoundingClientRect(); W=r.width; H=r.height;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = W<700 ? 14 : 24, pts=[];
+    // nodes biased to the right so the name stays legible
+    for(let i=0;i<n;i++){
+      const left = W<700 ? 0.05 : 0.42;
+      pts.push({x:(left+Math.random()*(1-left-0.04))*W, y:(0.08+Math.random()*0.84)*H});
+    }
+    nodes = pts; edges=[];
+    const seen = new Set();
+    pts.forEach((a,i)=>{
+      pts.map((b,j)=>({j,d:Math.hypot(a.x-b.x,a.y-b.y)})).filter(o=>o.j!==i).sort((p,q)=>p.d-q.d).slice(0,3).forEach(o=>{
+        const k = Math.min(i,o.j)+'-'+Math.max(i,o.j);
+        if(!seen.has(k)){seen.add(k);edges.push({a:i,b:o.j,len:o.d,ph:1});}
+      });
+    });
+    nodes.forEach((p,i)=>p.edges=edges.filter(e=>e.a===i||e.b===i));
+    ants = Array.from({length:W<700?18:34},()=>newAnt());
+  }
+  function newAnt(){
+    const from = Math.floor(Math.random()*nodes.length);
+    return {from,edge:null,t:0,dir:1,prev:-1};
+  }
+  function pick(ant){
+    const opts = nodes[ant.from].edges;
+    let tot=0; const w = opts.map(e=>{
+      const to = e.a===ant.from?e.b:e.a;
+      const v = (to===ant.prev?0.15:1)*Math.pow(e.ph,1.6)*Math.pow(1/e.len,1.2); tot+=v; return v;});
+    let r=Math.random()*tot, k=0; while(k<w.length-1 && (r-=w[k])>0) k++;
+    const e=opts[k]; ant.edge=e; ant.dir = e.a===ant.from?1:-1; ant.t=0;
+  }
+  function step(){
+    edges.forEach(e=>{e.ph=Math.max(0.6,e.ph*0.995);});
+    ants.forEach(ant=>{
+      if(!ant.edge) pick(ant);
+      const e=ant.edge; ant.t += 2.2/e.len*(0.8+Math.random()*0.4);
+      e.ph = Math.min(14,e.ph+0.05);
+      if(ant.t>=1){ const to = ant.dir===1?e.b:e.a; ant.prev=ant.from; ant.from=to; ant.edge=null; }
+    });
+    if(mouse){ edges.forEach(e=>{
+      const a=nodes[e.a],b=nodes[e.b],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      if(Math.hypot(mx-mouse.x,my-mouse.y)<90) e.ph=Math.min(14,e.ph+0.5);
+    });}
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const c=css('--trail'), rule=css('--rule');
+    edges.forEach(e=>{
+      const a=nodes[e.a],b=nodes[e.b], s=(e.ph-0.6)/13.4;
+      ctx.strokeStyle = s>0.04 ? c : rule;
+      ctx.globalAlpha = s>0.04 ? 0.18+0.8*s : 0.7;
+      ctx.lineWidth = 1+s*4;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    });
+    ctx.globalAlpha=1;
+    nodes.forEach(p=>{ctx.fillStyle=css('--paper');ctx.strokeStyle=rule;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill();ctx.stroke();});
+    ctx.fillStyle=css('--ink');
+    ants.forEach(ant=>{ if(!ant.edge) return;
+      const e=ant.edge,a=nodes[e.a],b=nodes[e.b],t=ant.dir===1?ant.t:1-ant.t;
+      ctx.beginPath(); ctx.arc(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,2.4,0,7); ctx.fill();
+    });
+  }
+  function loop(){ step(); draw(); raf=requestAnimationFrame(loop); }
+  let raf;
+  function start(){
+    cancelAnimationFrame(raf); build();
+    if(reduce){ for(let i=0;i<900;i++) step(); draw(); } else loop();
+  }
+  cv.parentElement.addEventListener('pointermove',ev=>{const r=cv.getBoundingClientRect();mouse={x:ev.clientX-r.left,y:ev.clientY-r.top};});
+  cv.parentElement.addEventListener('pointerleave',()=>mouse=null);
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(start,200);});
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) cancelAnimationFrame(raf); else if(!reduce) loop(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(reduce) draw(); });
+  start();
+})();
+</script>
+</body>
+</html>
